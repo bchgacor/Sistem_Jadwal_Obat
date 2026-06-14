@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id    Int    @id @default(autoincrement())
+  nama  String
+  email String @unique
+
+  obat  Obat[]
+}
+
+model Obat {
+  id           Int    @id @default(autoincrement())
+  nama_obat    String
+  dosis        String
+  aturan_pakai String
+
+  user_id Int
+
+  users Users @relation(fields: [user_id], references: [id])
+
+  jadwal_minum JadwalMinum[]
+}
+
+model JadwalMinum {
+  id         Int    @id @default(autoincrement())
+  hari       String
+  jam_minum  String
+
+  obat_id Int
+
+  obat Obat @relation(fields: [obat_id], references: [id])
+}
